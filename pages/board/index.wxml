@@ -1,0 +1,28 @@
+<view class="board-page">
+  <view class="toolbar-row" id="toolbar">
+    <view class="toolbar-btn" bindtap="onSave">保存相册</view>
+    <view class="toolbar-btn" bindtap="onToggleMatchType">{{matchType === 'singles' ? '切到双打' : '切到单打'}}</view>
+    <view class="toolbar-btn {{mode==='move' ? 'toolbar-btn--active' : ''}}" bindtap="onSwitchMode" data-mode="move">移动</view>
+    <view class="toolbar-btn {{mode==='draw' ? 'toolbar-btn--active' : ''}}" bindtap="onSwitchMode" data-mode="draw">画笔</view>
+    <view class="toolbar-btn" bindtap="onUndo">撤销</view>
+    <view class="toolbar-btn" bindtap="onRedo">清空</view>
+    <view class="toolbar-btn" bindtap="onMockMove">演示</view>
+  </view>
+
+  <view class="board-wrapper">
+    <canvas
+      class="board-canvas"
+      canvas-id="boardCanvas"
+      id="boardCanvas"
+      disable-scroll="true"
+      width="{{canvasWidth}}"
+      height="{{canvasHeight}}"
+      style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    ></canvas>
+  </view>
+</view>
+
+
